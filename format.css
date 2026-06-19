@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2.5rem 2rem;
+    background: radial-gradient(circle at top left, rgba(100, 160, 220, 0.32), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(80, 140, 200, 0.26), transparent 22%),
+                linear-gradient(180deg, #c7e9f5 0%, #e3f2fd 100%);
+    color: #005588;
+    font-family: 'Poppins', "IBM Plex Sans", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+body > * {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+body::before {
+    width: 280px;
+    height: 280px;
+    top: -80px;
+    left: -80px;
+    border-radius: 50% 50% 0 50%;
+    background: rgba(100, 160, 220, 0.24);
+}
+
+body::after {
+    width: 340px;
+    height: 340px;
+    bottom: -110px;
+    right: -110px;
+    border-radius: 50% 0 50% 50%;
+    background: rgba(80, 140, 200, 0.2);
+}
+
+main,
+section,
+article {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    background: rgba(160, 210, 245, 0.9);
+    border: 1px solid rgba(100, 160, 220, 0.38);
+    border-radius: 36px 18px 36px 18px;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 1rem;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    color: #005588;
+    letter-spacing: -0.04em;
+    background: linear-gradient(90deg, #0077aa, #004466);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    color: #005588;
+}
+
+h3,
+h4 {
+    color: #005588;
+}
+
+p {
+    margin: 0 0 1.5rem;
+    font-size: 1.15rem;
+    color: #005588;
+}
+
+a {
+    color: #fff;
+    background: linear-gradient(135deg, #0028aa 0%, #0e00cc 100%);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.75rem;
+    border: 1px solid rgba(54, 99, 211, 0.65);
+    clip-path: polygon(8% 5%, 92% 5%, 100% 25%, 100% 75%, 92% 95%, 8% 95%, 0% 75%, 0% 25%);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+a:hover,
+a:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(29, 0, 157, 0.22);
+}
+
+a + a {
+    margin-left: 1rem;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.75rem 0;
+}
+
+input,
+button {
+    min-height: 60px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 42, 255, 0.8);
+    outline: none;
+    font: inherit;
+}
+
+form[action="/ask"] button {
+    border-radius: 0;
+    clip-path: none;
+    flex: 0 0 100%;
+    max-width: 180px;
+    padding: 1rem 1.5rem;
+    margin: 0.75rem auto 0;
+    box-shadow: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+form[action="/ask"] button:hover,
+form[action="/ask"] button:focus {
+    transform: translateY(-2px);
+    box-shadow: none;
+    filter: brightness(1.04);
+}
+
+form[action="/ask"] input {
+    text-align: center;
+}
+
+input {
+    flex: 1 1 220px;
+    padding: 0.95rem 1rem;
+    background: rgba(180, 225, 250, 0.95);
+    color: #003488;
+    font-family: inherit;
+}
+
+input::placeholder {
+    color: #5588bb;
+    opacity: 1;
+}
+
+button {
+    padding: 0 2rem;
+    background: linear-gradient(135deg, #3000aa 0%, #0011cc 100%);
+    color: #fff;
+    cursor: pointer;
+    clip-path: polygon(8% 5%, 92% 5%, 100% 25%, 100% 75%, 92% 95%, 8% 95%, 0% 75%, 0% 25%);
+}
+
+/* Polyhedron-like facets for buttons/links (3D pseudo-elements) */
+a::before, a::after,
+button::before, button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+a::before, button::before {
+    top: -6%;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.02));
+    transform: rotateX(18deg) translateZ(1px);
+    filter: blur(2px);
+}
+
+a::after, button::after {
+    bottom: -6%;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.16));
+    transform: rotateX(-6deg) translateZ(0);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* make sure content sits above facets */
+a > *, button > * { position: relative; z-index: 2; }
+
+/* Facets are enabled for the confirm button so all buttons match */
+
+button:hover,
+button:focus {
+    filter: brightness(1.04);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 30px;
+    display: block;
+    margin: 2rem 0;
+}
+
+h4 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* Colleagues list font (uses Poppins) */
+.colleagues-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+}
+
+.colleagues-list li {
+    font-family: 'Poppins', "Merriweather", Georgia, serif;
+    font-size: 1.1rem;
+    color: inherit;
+    margin: 0.45rem 0;
+}
+
+/* Center the colleagues header and list as a block */
+.colleagues-section {
+    text-align: center;
+}
+
+.colleagues-section .colleagues-list ul {
+    display: inline-block;
+    text-align: left;
+    min-width: 280px;
+    max-width: 720px;
+    padding: 0 1rem;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 1.25rem;
+    }
+
+    main,
+    section,
+    article {
+        padding: 1.5rem;
+        border-radius: 28px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    a + a {
+        margin-left: 0;
+    }
+}
